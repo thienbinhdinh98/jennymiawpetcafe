@@ -124,7 +124,7 @@
 				<label class="mb-1 block text-sm font-semibold text-text" for="location">Chi nhánh</label>
 				<select id="location" name="location" class="rounded-xl border border-pink/50 bg-background px-4 py-2.5 text-text focus:border-primary focus:outline-none">
 					<option value="location-1" selected={cat?.location === 'location-1'}>Chi nhánh 1 — 1144 Đường Láng</option>
-					<option value="location-2" selected={cat?.location === 'location-2'}>Chi nhánh 2 — 86 Nguyễn Ngọc Nại</option>
+					<option value="location-2" selected={cat?.location === 'location-2'}>Chi nhánh 2 — 9 Đỗ Hành</option>
 				</select>
 			</div>
 			<div class="flex items-end pb-1">

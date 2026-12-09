@@ -100,13 +100,13 @@
 					"description": "Tiệm cà phê mèo tại Hà Nội — thư giãn cùng hơn 30 bé mèo đáng yêu.",
 					"address": {
 						"@type": "PostalAddress",
-						"streetAddress": "86 Phố Nguyễn Ngọc Nại",
-						"addressLocality": "Phương Liệt, Thanh Xuân",
+						"streetAddress": "9 Phố Đỗ Hành",
+						"addressLocality": "Hai Bà Trưng",
 						"addressRegion": "Hà Nội",
 						"postalCode": "11400",
 						"addressCountry": "VN"
 					},
-					"geo": { "@type": "GeoCoordinates", "latitude": 20.9995659, "longitude": 105.8246477 },
+					"geo": { "@type": "GeoCoordinates", "latitude": 21.0197613, "longitude": 105.8418329 },
 					"openingHours": ["Mo-Su 09:00-22:30"],
 					"priceRange": "₫₫",
 					"servesCuisine": "Coffee, Snacks"
