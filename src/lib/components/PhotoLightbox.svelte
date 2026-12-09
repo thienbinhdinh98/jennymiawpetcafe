@@ -3,7 +3,7 @@
 
 	interface Photo {
 		src: string;
-		alt: { vi: string; en: string };
+		alt?: { vi: string; en: string }; // cafe photos have none
 	}
 
 	interface Props {
@@ -162,7 +162,7 @@
 	>
 		<img
 			src={photos[currentIndex].src}
-			alt={photos[currentIndex].alt[lang as 'vi' | 'en'] ?? photos[currentIndex].alt.vi}
+			alt={photos[currentIndex].alt?.[lang as 'vi' | 'en'] ?? photos[currentIndex].alt?.vi ?? ''}
 			class="max-h-[80vh] max-w-[90vw] rounded-xl object-contain sm:max-w-[80vw]"
 		/>
 	</div>
@@ -181,7 +181,7 @@
 				class="relative shrink-0 overflow-hidden rounded-lg transition-all {i === currentIndex ? 'scale-110 opacity-100 ring-2 ring-white ring-offset-1' : 'opacity-50 hover:opacity-80'}"
 				style="width: 48px; height: 48px;"
 			>
-				<img src={photo.src} alt={photo.alt[lang as 'vi' | 'en'] ?? photo.alt.vi} class="h-full w-full object-cover" />
+				<img src={photo.src} alt={photo.alt?.[lang as 'vi' | 'en'] ?? photo.alt?.vi ?? ''} class="h-full w-full object-cover" />
 			</button>
 		{/each}
 	</div>
