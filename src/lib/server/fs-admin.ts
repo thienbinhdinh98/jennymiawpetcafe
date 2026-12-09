@@ -3,7 +3,15 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import sharp from 'sharp';
+import { dev } from '$app/environment';
+
+// sharp is only needed by the dev-only /admin. Load it lazily behind `dev` so it is
+// tree-shaken out of the production worker: Cloudflare Pages' Functions bundler can't
+// parse sharp >=0.35's `import ... with { type: 'json' }` and failed every deploy.
+async function loadSharp() {
+	if (!dev) throw new Error('savePhoto is only available in the dev-only admin');
+	return (await import('sharp')).default;
+}
 
 const execFileAsync = promisify(execFile);
 
@@ -82,6 +90,7 @@ export async function savePhoto(file: File, type: 'avatar' | 'photo' = 'photo'):
 	await mkdir(PHOTOS_DIR, { recursive: true });
 	const filename = `${randomUUID()}.webp`;
 	const buffer = Buffer.from(await file.arrayBuffer());
+	const sharp = await loadSharp();
 	const pipeline = sharp(buffer).rotate(); // auto-rotate from EXIF
 	if (type === 'avatar') {
 		pipeline.resize(400, 400, { fit: 'cover', position: 'centre' });
